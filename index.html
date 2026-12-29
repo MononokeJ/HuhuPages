@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>日的一声打成糊糊！ · 糊糊小店 0.7</title>
+<title>日的一声打成糊糊！ · 糊糊小店 0.8</title>
 <meta name="theme-color" content="#422c26">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1178,6 +1178,84 @@ html.fullPortrait #outer{position:absolute;inset:0 auto auto 0;width:100%;height
  body> #modal #dialog #album43 .piece43 img{grid-area:1/1}
 }
 
+/* The settings panel stays in the menu coordinate system. */
+#world #dialog .levels .feel{grid-column:auto}
+#world #dialog .playMode{display:flex;align-items:center;gap:5px;font-size:15px;font-weight:800}
+#world #dialog .playMode span{margin-right:auto}
+#world #dialog .playMode button{border:1.5px solid #bfa67f;box-shadow:none;color:#744e32;background:#fff8e7;border-radius:11px;font-size:15px;padding:0;height:36px;width:32%}
+#world #dialog .playMode [aria-pressed=true]{color:white;background:#126959;border-color:#104d41}
+#status #available{display:none}
+#world.portraitPlay #board,#world.portraitPlay #guide{
+ position:absolute;inset:50% auto auto 50%;width:var(--wh);height:var(--ww);
+ transform:translate(-50%,-50%) rotate(-90deg);transform-origin:center
+}
+.portraitPlay #board{
+ --padHeight:196px;--ticketHeight:120px;--headerHeight:56px;
+ --bottomEdge:calc(var(--sr) + var(--padHeight));
+ background:#fff5df;
+}
+/* The game stops at the bottom edge of the tickets. No wood behind controls. */
+.portraitPlay #board #field{inset:calc(var(--sl) + var(--headerHeight)) 0 calc(var(--bottomEdge) + var(--ticketHeight));outline:none;border-radius:0}
+.portraitPlay #board .counter{height:47px}
+.portraitPlay #board #toast{width:max-content;max-width:94%;white-space:normal;text-align:center;top:12%}
+.portraitPlay #board #machine{bottom:var(--floor)}
+.portraitPlay #board #status{
+ display:grid;grid-template-columns:1fr 1.1fr 1.16fr 42px;align-items:center;
+ inset:0 0 auto;width:auto;height:calc(var(--sl) + var(--headerHeight));padding:var(--sl) calc(10px + var(--st)) 0 calc(10px + var(--sb));
+ background:#fffaf0;border:0;box-shadow:none;border-radius:0
+}
+.portraitPlay #status>div:not(.topLine){
+ display:grid;grid-template:16px 22px/auto 1fr;align-items:center;gap:0 6px;
+ height:38px;border:0;font-size:12px;color:#935a35;line-height:1.1;text-align:left
+}
+.portraitPlay #status #moodFace,.portraitPlay #status #takings svg{grid-row:1/3;width:23px}
+.portraitPlay #status #takings,.portraitPlay #status #available{border-left:1px solid #e8cca4;padding-left:10px}
+.portraitPlay #status #available{display:grid;grid-template-columns:1fr;gap:0}
+.portraitPlay #status #available b{color:#116857}
+.portraitPlay #status b{margin:0;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.portraitPlay #status .topLine{grid-area:1/4;font-size:0;gap:0;height:44px}
+.portraitPlay #status #pause{flex:none}
+.portraitPlay #board #orders{
+ inset:auto 0 var(--bottomEdge);width:auto;height:var(--ticketHeight);grid-template:1fr/repeat(3,minmax(0,1fr));
+ gap:6px;padding:6px calc(6px + var(--st)) 10px calc(6px + var(--sb));
+ background:repeating-linear-gradient(90deg,#e8aa68 0 90px,#be8149 90px 93px)!important;
+ border:0;border-bottom:3px solid var(--ink);box-shadow:0 3px #c69e7044
+}
+.portraitPlay #board #orders.styled43{background:var(--table-skin) center bottom/100% 100% no-repeat!important}
+.portraitPlay #board #orders .ticket:not(.empty){
+ padding:3px 4px;display:grid;grid-template:20px 23px minmax(0,1fr) 15px / 39% 61%;gap:0;
+ min-width:0;align-items:center
+}
+.portraitPlay #board #orders .ticket.empty{font-size:12px;line-height:1.55;text-wrap:balance}
+.portraitPlay #board #orders .row{grid-area:1/1/2/-1;min-width:0;gap:1px}
+.portraitPlay #board #orders .row .customer{flex:1;min-width:0;font-size:10.5px}
+.portraitPlay #board #orders .row .customer svg{width:16px}
+.portraitPlay #board #orders .row .reward{font-size:10.5px}
+.portraitPlay #board #orders .row .reward svg{width:11px}
+.portraitPlay #board #orders .ticket .demand{display:contents}
+.portraitPlay #board #orders .ticket .demand>svg{grid-area:2/1/4/2;justify-self:center;width:100%;height:44px;max-width:52px}
+.portraitPlay #board #orders .demand b{grid-area:2/2;text-align:center;font-size:16px;line-height:1.1;letter-spacing:1px}
+.portraitPlay #board #orders .ticket .ingredients{grid-area:3/2;align-self:center;justify-content:center;gap:1px;padding:0}
+.portraitPlay #board #orders .ingredient>svg{width:24px;height:24px}
+.portraitPlay #board #orders .ticket .family{grid-template:repeat(2,15px)/repeat(3,18px);gap:0}
+.portraitPlay #board #orders .family span{width:18px;height:15px}
+.portraitPlay #board #orders .family svg{width:15px;height:15px}
+.portraitPlay #board #orders .ticket .seconds{grid-area:4/1/5/-1;gap:3px}
+.portraitPlay #board #orders .ticket .seconds b{font-size:11px}
+.portraitPlay #board #orders .vip .warning{top:27px;right:2px;font-size:9px;padding:0 2px;line-height:14px}
+.portraitPlay #board #orders .rabbit .demand b{padding-right:25px;font-size:13px;letter-spacing:0}
+.portraitPlay #board #orders .orderDish{grid-area:2/1/4/3;font-size:11px;gap:2px}
+.portraitPlay #board #orders .ticket>.reward{grid-area:4/1/5/3}
+.portraitPlay #board #orders .ticket>.customer{grid-area:1/1/2/3}
+.portraitPlay #board #drive{inset:auto auto var(--sr) var(--sb);width:calc(50% - var(--sb));height:var(--padHeight)}
+.portraitPlay #board #stick:not(.held){left:47%;bottom:33px}
+.portraitPlay #board #blendKey{bottom:calc(13px + var(--sr));right:calc(16px + var(--st))}
+.portraitPlay #board #ejectKey{bottom:calc(18px + var(--sr));right:calc(128px + var(--st))}
+.portraitPlay #board #repairKey{bottom:calc(124px + var(--sr));right:calc(20px + var(--st))}
+.portraitPlay #board #upgradeKey{bottom:calc(114px + var(--sr));right:calc(103px + var(--st))}
+.portraitPlay #board .fly{position:absolute;width:55px}
+.portraitPlay #board .lostMood{position:absolute;font-size:13px;padding:4px 7px}
+
 </style>
 
 </head>
@@ -1203,8 +1281,9 @@ html.fullPortrait #outer{position:absolute;inset:0 auto auto 0;width:100%;height
 
 <section id="status">
 <div class="topLine">糊糊小店<button id="pause" aria-label="暂停"></button></div>
-<div id="mood"><span id="moodFace"></span>满意度<b id="satisfaction">50</b></div>
+<div id="mood"><span id="moodFace"></span><span>满意度</span><b id="satisfaction">50</b></div>
 <div id="takings"></div>
+<div id="available"><span>可用金币</span><b id="balance">0</b></div>
 </section>
 <div id="drive" aria-label="左右滑动移动"><div id="stick"><i id="thumb"></i></div></div>
 <button class="touch" id="upgradeKey"><span>升级</span></button>
@@ -2455,6 +2534,7 @@ function applyLook(){
  table.style.background=d==='d0'?'':bg(d)+' center/100% 100% no-repeat';
  $('orders').classList.toggle('styled43',d!=='d0');
  $('orders').style.backgroundImage=d==='d0'?'':bg(d);
+ $('orders').style.setProperty('--table-skin',d==='d0'?'none':bg(d));
  // Keep liquid and the contents layer intact when a skin is changed mid-spin.
  $('case43').innerHTML=m==='m0'?defaultShell:'<image width="180" height="190" href="'+looks[m]+'"/>';
  machine.dataset.model=m;
@@ -2512,9 +2592,11 @@ applyLook();
 function size(){
  mobileFit();if($('board').hidden)return;
  width=field.clientWidth;height=field.clientHeight;
- const originalWidth=Math.min(width*.22,height*.26,165);
+ const refWidth=portraitMode?Math.round(view.w-view.left-view.right-352):width;
+ const refHeight=portraitMode?Math.round(view.h):height;
+ const originalWidth=Math.min(refWidth*.22,refHeight*.26,165);
  jarW=originalWidth*.90;
- foodW=Math.min(originalWidth*.47,width*.105,76)*.85;
+ foodW=Math.min(originalWidth*.47,refWidth*.105,76)*.85;
  machine.style.width=jarW+'px';
  // The cup rim is 11 units below the top of the 180 x 190 drawing.
  rim=height-view.floor-jarW*(190-cupBox.top)/180;
@@ -2747,6 +2829,7 @@ function paintWallet(openShop=false){
  const key=[stage,g.money,g.hp,g.maxhp,g.blade,g.motor,g.cap,g.heatLimit,g.cooldown,g.repairs,hintUntil].join('|');
  if(key===shelfCache)return;
  shelfCache=key;
+ if(portraitMode)$('balance').textContent=g.money;
 
  const can=stage==='play'&&goods.some(([k])=>funds(k));
  const repairable=stage==='play'&&alive(g)&&g.hp<g.maxhp&&funds('repair');
@@ -2903,10 +2986,10 @@ function move(dt){
 }
 
 function flight(html,target,toss=false){
- const from=viewRect(machine);
- const to=target?viewRect(target):null;
- const el=node('div','fly',$('world'));el.innerHTML=html;
- const w=small()?55:82,x0=from.left+from.width*.45-w/2,y0=from.top-w*.65;
+ const from=boardRect(machine);
+ const to=target?boardRect(target):null;
+ const el=node('div','fly',portraitMode?$('board'):$('world'));el.innerHTML=html;
+ const w=portraitMode||small()?55:82,x0=from.left+from.width*.45-w/2,y0=from.top-w*.65;
  const dx=to?to.left+to.width/2-w/2-x0:0,dy=to?to.top+to.height/2-w/2-y0:toss?-230:125;
  el.style.left=x0+'px';el.style.top=y0+'px';
  const a=el.animate([{transform:'translateY(0) scale(.55)'},{transform:'translateY(-28px) scale(1.22)',offset:.31},{transform:'translate('+dx+'px,'+dy+'px) scale(.5) rotate('+(toss?230:8)+'deg)',opacity:0}],{duration:toss?500:870,easing:'ease-in-out'});
@@ -3257,7 +3340,7 @@ function soundPanel(){
  const levels=channels.map(k=>'<label>'+(k==='music'?'音乐':'音效')+
   '<input type="range" id="vol-'+k+'" min="0" max="100" value="'+volume[k]+'"><output id="value-'+k+'">'+volume[k]+'%</output></label>').join('');
  const feel='<label class="feel">摇杆灵敏度<input id="feel" type="range" min="0" max="100" step="1" value="'+sensitivity+'"><output id="feelN">'+sensitivity+'%</output></label>';
- show('sound','设置','<div class="mixer"><div class="levels">'+levels+feel+'</div>'+settingsHTML()+'<p id="audioHint" role="status"></p></div><div class="prefs"><button id="resetPrefs">恢复默认</button><span id="updateNote" role="status"></span><button id="checkUpdate">检查更新</button><button class="primary" id="soundBack">完成</button></div>',true);
+ show('sound','设置','<div class="mixer"><div class="levels">'+levels+feel+modeButtons()+'</div>'+settingsHTML()+'<p id="audioHint" role="status"></p></div><div class="prefs"><button id="resetPrefs">恢复默认</button><span id="updateNote" role="status"></span><button id="checkUpdate">检查更新</button><button class="primary" id="soundBack">完成</button></div>',true);
  $('soundBack').onclick=back;
  for(const k of channels){
   $('vol-'+k).oninput=e=>{
@@ -3318,7 +3401,7 @@ function hide(resume=true){
 
 function start(){
  unlockEffects();
- requestLandscape();$('board').hidden=false;$('front').hidden=true;
+ requestPlayOrientation();$('board').hidden=false;$('front').hidden=true;
  hide(false);hintUntil=0;shelfCache=shopMessage="";if(stage!=='intro'){g=initial(g.menu);fillOrders(g)}
  settled=JSON.parse(JSON.stringify({save,album}));
  save.next=save.next.filter(f=>!g.menu.includes(f));
@@ -3555,15 +3638,16 @@ const roughKey=newKey+'.rough';
 let roughSeen=readLocal(roughKey)===1,guideKey=iceKey;
 
 function aimSpot(){
- const rect=viewRect(guideDrop.el);
+ const rect=boardRect(guideDrop.el);
  const cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
  const r=Math.max(rect.width,rect.height)*.72+5;
  const ring=$('ring'),bubble=$('bubble');
  ring.style.cssText='left:'+cx+'px;top:'+cy+'px;width:'+2*r+'px;height:'+2*r+'px';
- const left=clampMobile(cx-bubble.offsetWidth/2,view.left+8,view.w-view.right-bubble.offsetWidth-8);
- const top=Math.max(7,Math.min(cy+r+10,view.h-view.bottom-177));
+ const bounds=boardBounds();
+ const left=clampMobile(cx-bubble.offsetWidth/2,bounds.left+8,bounds.w-bounds.right-bubble.offsetWidth-8);
+ const top=Math.max(bounds.top+7,Math.min(cy+r+10,bounds.h-bounds.bottom-177));
  bubble.style.left=left+'px';bubble.style.top=top+'px';
- bubble.style.maxHeight=Math.max(96,view.h-view.bottom-top-6)+'px';
+ bubble.style.maxHeight=Math.max(96,bounds.h-bounds.bottom-top-6)+'px';
 }
 function iceGuide(d){
  const raw=isHazard(d.f);
@@ -3586,8 +3670,8 @@ function toggleUpgrade(){
 }
 function lostOrder(o){
  const card=$('order'+o.key);if(!card)return;
- const rect=viewRect(card);
- const b=node('div','lostMood',$('world'));
+ const rect=boardRect(card);
+ const b=node('div','lostMood',portraitMode?$('board'):$('world'));
  b.textContent='满意度 −'+o.loss;
  b.style.left=(rect.left+rect.width/2)+'px';b.style.top=(rect.top+8)+'px';
  const anim=b.animate([{transform:'translate(-50%,0)'},{transform:'translate(-50%,-32px)',offset:.65},{transform:'translate(-50%,-42px)',opacity:0}],{duration:1250,easing:'ease-out'});
@@ -3604,6 +3688,15 @@ let gesture=null;
 // All controls and transients share the landscape board's logical coordinate system.
 let axis=0,trialAxis=0,trialX=.5,view={w:844,h:390,scale:1,turn:false,left:0,right:0,bottom:0,top:0,floor:12};
 const clampMobile=(v,min,max)=>Math.max(min,Math.min(v,max));
+const modeKey='huhu.pwa.orientation';
+let portraitMode=false;
+try{portraitMode=localStorage.getItem(modeKey)==='portrait'}catch{}
+function chooseMode(tall){
+ portraitMode=tall;
+ try{localStorage.setItem(modeKey,tall?'portrait':'landscape')}catch{}
+ $('usePortrait').setAttribute('aria-pressed',String(tall));
+ $('useLandscape').setAttribute('aria-pressed',String(!tall));
+}
 const sensitivityKey='huhu.pwa.pad.sensitivity';
 let sensitivity=50;
 try{const n=localStorage.getItem(sensitivityKey);if(n!==null&&n!==''&&Number.isFinite(+n))sensitivity=clampMobile(+n,0,100)}catch{}
@@ -3617,6 +3710,18 @@ function landscapePoint(cx,cy,r=$('world').getBoundingClientRect()){
 function viewRect(el,worldRect=$('world').getBoundingClientRect()){
  const r=el.getBoundingClientRect(),a=landscapePoint(r.left,r.top,worldRect),b=landscapePoint(r.left+r.width,r.top+r.height,worldRect);
  return {left:Math.min(a.x,b.x),top:Math.min(a.y,b.y),width:Math.abs(b.x-a.x),height:Math.abs(b.y-a.y)}
+}
+// Menus stay in landscape coordinates. Invert the board's -90 degree rotation.
+function boardBounds(){
+ return portraitMode?{w:view.h,h:view.w,top:view.left,right:view.top,bottom:view.right,left:view.bottom}:view;
+}
+function boardPoint(cx,cy,worldBox){
+ const p=landscapePoint(cx,cy,worldBox);
+ return portraitMode?{x:view.h-p.y,y:p.x}:p;
+}
+function boardRect(el,worldBox){
+ const r=viewRect(el,worldBox);
+ return portraitMode?{left:view.h-r.top-r.height,top:r.left,width:r.height,height:r.width}:r;
 }
 function mobileFit(){
  const frame=$('outer'),root=$('world'),vp=window.visualViewport;
@@ -3649,7 +3754,7 @@ function mobileFit(){
  const scale=Math.max(.1,Math.min((W-l-r)/844,(H-t-b)/390));
  const w=W/scale,h=H/scale,left=l/scale,right=r/scale,top=t/scale,bottom=b/scale;
  const changed=turn!==view.turn||Math.abs(scale-view.scale)>.0001||Math.abs(left-view.left)>.1||Math.abs(top-view.top)>.1||Math.abs(bottom-view.bottom)>.1||Math.abs(right-view.right)>.1||Math.abs(w-view.w)>.5||Math.abs(h-view.h)>.5;
- view={w,h,scale,turn,left,right,bottom,top,floor:12+bottom};
+ view={w,h,scale,turn,left,right,bottom,top,floor:portraitMode?19:12+bottom};
  if(changed)freePad();
  const fx=Math.min(w/844,h/390*1.08),fy=Math.min(h/390,w/844*1.08);
  for(const [k,v] of Object.entries({ww:w,wh:h,sl:left,sr:right,st:top,sb:bottom,floor:view.floor})){
@@ -3660,8 +3765,13 @@ function mobileFit(){
  root.style.setProperty('--gear-shift',Math.min(0,(w/2-right-10)/fx-399)+'px');
  root.style.setProperty('--home-drop',Math.max(0,bottom-16)+'px');
  root.classList.toggle('turned',turn);
+ root.classList.toggle('portraitPlay',portraitMode);
 }
-function requestLandscape(){
+function requestPlayOrientation(){
+ if(portraitMode){
+  try{window.screen?.orientation?.unlock?.()}catch{}
+  return;
+ }
  try{
   const orientation=window.screen?.orientation;
   if(orientation?.lock&&window.innerWidth<window.innerHeight)orientation.lock('landscape').catch(()=>{});
@@ -3677,7 +3787,7 @@ function bindPad(zone,disk,knob,trial=false){
   disk.classList.toggle('held',false)
  }
  function point(e){
-  const p=landscapePoint(e.clientX,e.clientY,worldBox),r=rect;
+  const p=(trial?landscapePoint:boardPoint)(e.clientX,e.clientY,worldBox),r=rect;
   return {x:p.x-r.left,y:p.y-r.top,w:r.width,h:r.height}
  }
  function draw(p,v){
@@ -3689,7 +3799,7 @@ function bindPad(zone,disk,knob,trial=false){
  zone.onpointerdown=e=>{
   if(pointer!==null||e.button!==0||(trial?dialogMode!=='sound':stage!=='play'||dialogMode))return;
   e.preventDefault();pointer=e.pointerId;zone.setPointerCapture(pointer);
-  worldBox=$('world').getBoundingClientRect();rect=viewRect(zone,worldBox);
+  worldBox=$('world').getBoundingClientRect();rect=(trial?viewRect:boardRect)(zone,worldBox);
   const p=point(e);base=peak=p.x;originY=p.y;dir=0;setAxis(0);disk.classList.toggle('held',true);draw(p,0)
  };
  zone.onpointermove=e=>{
@@ -3726,16 +3836,23 @@ function tickTrial(seconds){
  $('tester').style.left=(trialX*100)+'%'
 }
 function setupTrial(){
+ $('usePortrait').onclick=()=>chooseMode(true);
+ $('useLandscape').onclick=()=>chooseMode(false);
  trialX=.5;trialReset=bindPad($('tryZone'),$('tryBase'),$('tryThumb'),true);
  const slider=$('feel');
  slider.oninput=()=>{sensitivity=Number(slider.value);$('feelN').textContent=sensitivity+'%';storeControls()};
  $('resetPrefs').onclick=()=>{
   trialReset();trialX=.5;$('tester').style.left='50%';
-  slider.value=50;slider.oninput();
+  chooseMode(false);slider.value=50;slider.oninput();
   for(const [k,n] of [['music',32],['effects',55]]){
    const input=$('vol-'+k);input.value=n;input.oninput({target:input});
   }
  };
+}
+function modeButtons(){
+ return '<div class="playMode" role="group" aria-label="游戏方向"><span>游戏方向</span>'+
+ '<button id="useLandscape" aria-pressed="'+!portraitMode+'">横屏</button>'+
+ '<button id="usePortrait" aria-pressed="'+portraitMode+'">竖屏</button></div>';
 }
 function settingsHTML(){
  return '<div class="practice"><div id="tryZone"><div id="tryBase"><i id="tryThumb"></i></div></div>'+
@@ -3779,7 +3896,7 @@ document.addEventListener('touchmove',e=>{
 },{capture:true,passive:false});
 document.addEventListener('touchstart',e=>{if(e.touches.length>1&&e.target.closest?.('#board,#tryZone'))stopGesture(e)},{passive:false});
 // A manual check never navigates away from an active session.
-const releaseLabel='0.7';
+const releaseLabel='0.8';
 const swApi=typeof navigator!=='undefined'&&typeof location!=='undefined'&&location.protocol==='https:'?navigator.serviceWorker:null;
 let updateMode='idle',updateNote='',swJob=null,manualCheck=false,refreshing=false;
 function drawUpdate(){

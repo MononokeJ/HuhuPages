@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>日的一声打成糊糊！ · 糊糊小店 0.8</title>
+<title>日的一声打成糊糊！ · 糊糊小店 0.9</title>
 <meta name="theme-color" content="#422c26">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -949,21 +949,21 @@ html,body{overflow:hidden;overscroll-behavior:none;background:#422c26;min-height
 #pause svg{width:21px;flex:none}
 #stick{position:absolute;left:25px;top:254px;width:126px;height:126px;background:url('base.png') center/contain no-repeat;cursor:grab}
 #thumb{position:absolute;left:30px;top:30px;width:66px;height:66px;background:url('knob.png') center/contain no-repeat;pointer-events:none}
-#board .touch{position:absolute;width:58px;height:58px;border-radius:50%;border:2px solid currentColor;background:#fff5df40;box-shadow:inset 0 0 0 2px #fff8;padding:0;display:flex;flex-direction:column;line-height:1.1;gap:3px;font-size:15px;font-weight:900;color:#734224}
-#board .touch small{font-size:11px;white-space:nowrap;line-height:1.2}
-#board .touch:active{transform:scale(.93);background:#fff8}
-#board #ejectKey{left:674px;top:320px;color:#823821}
-#board #ejectKey .spent{color:#8b2016}
-#board #repairKey{left:753px;top:202px}
-#board #repairKey:disabled{color:#52463b;background:#b4aea57d;opacity:.67}
-#board #upgradeKey{left:677px;top:236px;color:#115e4e}
-#board #upgradeKey:before{content:'︽';font-size:18px;line-height:12px}
+#board .touch{
+ position:absolute;width:58px;height:58px;border-radius:50%;padding:0;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;
+ background:#fdebc490;border:2px solid #58352391;box-shadow:inset 0 0 0 2px #ffffffe2;
+ font-size:15px;font-weight:900;line-height:1.1;color:#5b371c;white-space:nowrap
+}
+#board #blendKey span{padding-inline-start:.36em}
+#board .touch small{font-size:12px;line-height:1.15}
+#board .touch:active{transform:scale(.93);background:#fff9e2c0}
+#board #repairKey:disabled{opacity:.62}
 #board #upgradeKey.can,#board #repairKey.can{color:#653813;background:#ffdf53d9;box-shadow:0 0 0 2px #fff6ce,0 0 0 4px #ec8b1c,inset 0 0 0 2px #fff8;font-size:13px}
 #upgradeKey.can:after,#repairKey.can:after{content:'✦';position:absolute;top:-11px;right:-5px;color:white;-webkit-text-stroke:1px #78411a;font-size:24px}
 @media(prefers-reduced-motion:no-preference){#upgradeKey.can,#repairKey.can{animation:hop .36s ease-out 2}}
 @keyframes hop{50%{translate:0 -6px}}
-#board #blendKey{width:100px;height:100px;left:734px;top:266px;font-size:23px;border-width:2.5px;color:#075747;background:#15937442}
-#board #blendKey:before{content:'╲ │ ╱';font-size:10px;line-height:11px}
+#board #blendKey{width:100px;height:100px;font-size:21px;border-width:3px}
 
 #modal{padding:4px max(6px,env(safe-area-inset-right)) 8px max(6px,env(safe-area-inset-left))}
 #modal #dialog{max-height:calc(100dvh - 14px);max-width:100%;padding:12px 15px;border-radius:21px;-webkit-overflow-scrolling:touch}
@@ -1030,13 +1030,15 @@ html,body{touch-action:manipulation;overflow:hidden;overscroll-behavior:none}
 #board .counter{height:calc(40px + var(--sb))}
 #board #orders{top:calc(8px + var(--st));left:calc(9px + var(--sl))}
 #board #status{left:auto;top:calc(10px + var(--st));right:calc(11px + var(--sr))}
-#board #repairKey{left:auto;top:auto;bottom:calc(130px + var(--sb));right:calc(33px + var(--sr))}
-#board #ejectKey{left:auto;top:auto;bottom:calc(12px + var(--sb));right:calc(112px + var(--sr))}
-#board #upgradeKey{left:auto;top:auto;bottom:calc(96px + var(--sb));right:calc(109px + var(--sr))}
-#board #blendKey{left:auto;top:auto;bottom:calc(24px + var(--sb));right:calc(10px + var(--sr))}
+#board{--keysRight:var(--sr);--keysBottom:var(--sb)}
+#board #repairKey{left:auto;top:auto;bottom:calc(130px + var(--keysBottom));right:calc(33px + var(--keysRight))}
+#board #ejectKey{left:auto;top:auto;bottom:calc(12px + var(--keysBottom));right:calc(112px + var(--keysRight))}
+#board #upgradeKey{left:auto;top:auto;bottom:calc(96px + var(--keysBottom));right:calc(109px + var(--keysRight))}
+#board #blendKey{left:auto;top:auto;bottom:calc(24px + var(--keysBottom));right:calc(10px + var(--keysRight))}
 #board #tag{font-size:14px;line-height:1.1;padding:4px 8px}
-#drive{position:absolute;left:0;top:calc(252px + var(--st));bottom:0;width:calc(251px + var(--sl));touch-action:none;cursor:grab;z-index:4}
+#drive{position:absolute;left:0;top:calc(252px + var(--st));bottom:var(--sb);width:calc(251px + var(--sl));touch-action:none;cursor:grab;z-index:4}
 #stick,#tryBase{background:url('base.png') center/contain no-repeat;pointer-events:none;position:absolute;top:auto;left:calc(88px + var(--sl));bottom:calc(10px + var(--sb));transform:translateX(-50%);width:126px;height:126px}
+#stick:not(.held){bottom:calc(50% - 63px)}
 #thumb,#tryThumb{position:absolute;left:24%;top:24%;width:52%;height:52%;background:url('knob.png') center/contain no-repeat}
 #stick.held,#tryBase.held{bottom:auto;transform:translate(-50%,-50%);width:102px;height:102px;opacity:.86}
 #world #modal,#world #guide,#world #encounter{position:absolute;inset:0}
@@ -1178,6 +1180,15 @@ html.fullPortrait #outer{position:absolute;inset:0 auto auto 0;width:100%;height
  body> #modal #dialog #album43 .piece43 img{grid-area:1/1}
 }
 
+
+#bill,#free:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:2px;white-space:nowrap}
+#free[hidden]{display:none!important}
+#free svg,#bill svg{display:block;flex:none;width:1.15em;height:1.15em}
+#free svg{color:#e95241}
+#bill svg{color:#523420}
+.game .hud #ejectCost{font-size:clamp(12px,2.08cqw,18px)}
+.game .hud #free{font-size:inherit}
+@media(max-width:520px){.game .hud #ejectCost{font-size:clamp(10px,2.75cqw,13px)}}
 /* The settings panel stays in the menu coordinate system. */
 #world #dialog .levels .feel{grid-column:auto}
 #world #dialog .playMode{display:flex;align-items:center;gap:5px;font-size:15px;font-weight:800}
@@ -1190,8 +1201,10 @@ html.fullPortrait #outer{position:absolute;inset:0 auto auto 0;width:100%;height
  transform:translate(-50%,-50%) rotate(-90deg);transform-origin:center
 }
 .portraitPlay #board{
- --padHeight:196px;--ticketHeight:120px;--headerHeight:56px;
+ --padHeight:186px;--ticketHeight:120px;--headerHeight:56px;
  --bottomEdge:calc(var(--sr) + var(--padHeight));
+ --keysRight:calc(var(--st) + 6px);
+ --keysBottom:calc(var(--sr) - 7px);
  background:#fff5df;
 }
 /* The game stops at the bottom edge of the tickets. No wood behind controls. */
@@ -1247,14 +1260,87 @@ html.fullPortrait #outer{position:absolute;inset:0 auto auto 0;width:100%;height
 .portraitPlay #board #orders .orderDish{grid-area:2/1/4/3;font-size:11px;gap:2px}
 .portraitPlay #board #orders .ticket>.reward{grid-area:4/1/5/3}
 .portraitPlay #board #orders .ticket>.customer{grid-area:1/1/2/3}
-.portraitPlay #board #drive{inset:auto auto var(--sr) var(--sb);width:calc(50% - var(--sb));height:var(--padHeight)}
-.portraitPlay #board #stick:not(.held){left:47%;bottom:33px}
-.portraitPlay #board #blendKey{bottom:calc(13px + var(--sr));right:calc(16px + var(--st))}
-.portraitPlay #board #ejectKey{bottom:calc(18px + var(--sr));right:calc(128px + var(--st))}
-.portraitPlay #board #repairKey{bottom:calc(124px + var(--sr));right:calc(20px + var(--st))}
-.portraitPlay #board #upgradeKey{bottom:calc(114px + var(--sr));right:calc(103px + var(--st))}
+.portraitPlay #board #drive{inset:auto auto 0 var(--sb);width:calc(50% - var(--sb));height:var(--bottomEdge)}
+.portraitPlay #board #stick:not(.held){left:47%}
+.portraitPlay #board #repairKey.can:after{top:-5px}
+.portraitPlay #board #repairKey.can{animation:none}
 .portraitPlay #board .fly{position:absolute;width:55px}
 .portraitPlay #board .lostMood{position:absolute;font-size:13px;padding:4px 7px}
+
+.portraitPlay #board:before{
+ content:"";position:absolute;inset:auto 0 0;height:var(--bottomEdge);
+ background:linear-gradient(90deg,#62ae971c 50%,transparent 50%) 0 0 / 32px 32px,
+ linear-gradient(#62ae971c 50%,transparent 50%) 0 0 / 32px 32px,#f2f8e9
+}
+.portraitPlay #board:after{
+ content:"";position:absolute;pointer-events:none;inset:auto 0 0;height:calc(var(--bottomEdge) - 7px);
+ background:repeating-linear-gradient(90deg,#63958388 0 5px,transparent 5px 10px) top left/100% 2px no-repeat
+}
+#world.portraitPlay:has(#board:not([hidden])) :is(#modal,#encounter){
+ --usable:calc(var(--ww) - var(--sl) - var(--sr));
+ position:absolute;inset:50% auto auto 50%;width:var(--wh);height:var(--ww);
+ transform:translate(-50%,-50%) rotate(-90deg);transform-origin:center;
+ padding:calc(12px + var(--sl)) calc(14px + var(--st)) calc(15px + var(--sr)) calc(14px + var(--sb))
+}
+#world.portraitPlay:has(#board:not([hidden])) #modal #dialog{
+ width:min(100%,410px);max-height:calc(var(--usable) - 32px);padding:16px;
+ border-radius:22px;overflow-y:auto;touch-action:pan-y
+}
+#world.portraitPlay #board:not([hidden]) .touch{touch-action:none}
+#world.portraitPlay:has(#board:not([hidden])) #encounter{
+ --face-size:54px;--chat-size:16px;--chat-gap:18px
+}
+#world.portraitPlay:has(#board:not([hidden])) #encounter .sceneContent{width:min(100%,410px)}
+#world.portraitPlay:has(#board:not([hidden])) #encounter .chatStack{grid-auto-rows:auto}
+#world.portraitPlay:has(#board:not([hidden])) #encounter .chatBalloon{padding:11px 14px}
+#world.portraitPlay:has(#board:not([hidden])) #encounter .chatWords strong{font-size:14px}
+#world.portraitPlay:has(#board:not([hidden])) #encounter #sceneContinue{font-size:16px}
+#world.portraitPlay:has(#board:not([hidden])) #modal #dialog:has(#stopShift){width:min(100%,282px);padding:23px 18px}
+#world.portraitPlay #modal #dialog:has(#stopShift) .endrow{display:grid;grid-template-columns:1fr;margin:21px 6px 5px;gap:15px}
+#world.portraitPlay #modal #dialog:has(#stopShift) button{width:100%;height:51px;font-size:18px;border-radius:16px}
+#world.portraitPlay #modal #dialog:has(#store) #shelves{display:grid;grid-template:repeat(5,72px)/minmax(0,1fr);gap:11px;flex:none}
+#world.portraitPlay #modal #dialog #store .item{grid-column:1;grid-row:auto;grid-template-columns:36px minmax(0,1fr) auto;gap:0 10px;padding:6px 11px}
+#world.portraitPlay #modal #dialog #store .itemName{font-size:17px}
+#world.portraitPlay #modal #dialog #store .pic svg{width:34px}
+#world.portraitPlay #modal #dialog #store .cost{font-size:16px}
+#world.portraitPlay #modal #dialog #store small{font-size:14px;white-space:normal;text-align:left}
+#world.portraitPlay #modal #dialog #store>.row{height:42px;font-size:15px}
+#world.portraitPlay #modal #dialog #shopHint{display:block;padding-top:9px;margin-top:10px;text-align:center}
+#world.portraitPlay #modal #dialog:has(#viewAwards)>.row{margin-bottom:9px}
+#world.portraitPlay #modal #dialog:has(#viewAwards) .scores ol{grid-template:repeat(10,clamp(31px,calc((var(--usable) - 310px) / 10),41px))/1fr;grid-auto-flow:row;gap:4px}
+#world.portraitPlay #modal #dialog:has(#viewAwards) .scores li{padding-inline:12px;gap:10px}
+#world.portraitPlay #modal #dialog:has(#viewAwards) .scores .place{width:25px;height:25px;font-size:14px}
+#world.portraitPlay #modal #dialog:has(#viewAwards) .scores .scoreValue{font-size:17px}
+#world.portraitPlay #modal #dialog:has(#viewAwards) :is(.roundScore,.shiftTime){
+ display:flex;margin:0;padding:6px 12px;background:#e3f4e5;justify-content:space-between;height:36px;gap:6px
+}
+#world.portraitPlay #modal #dialog:has(#viewAwards) .roundScore{border-radius:12px 12px 0 0}
+#world.portraitPlay #modal #dialog:has(#viewAwards) .shiftTime{border-radius:0 0 12px 12px}
+#world.portraitPlay #modal #dialog:has(#viewAwards) .endrow{display:grid;grid-template:44px 49px/1fr 1fr 1fr;gap:12px 9px;margin:12px 0 4px}
+#world.portraitPlay #modal #dialog:has(#viewAwards) .endrow button{height:100%;font-size:16px}
+#world.portraitPlay #modal #dialog #again{grid-column:1/-1}
+#world.portraitPlay #modal #dialog #goHome:after{content:'首页'}
+#world.portraitPlay #modal #dialog #goHome svg{width:19px}
+#world.portraitPlay:has(#board:not([hidden])) #modal #dialog .book4{grid-template-columns:1fr;gap:8px}
+#world.portraitPlay:has(#board:not([hidden])) #dialog .bookNav{display:flex;flex-direction:row;gap:7px;flex-wrap:wrap}
+#world.portraitPlay:has(#board:not([hidden])) #dialog .bookNav button{flex:1;font-size:14px;padding:5px}
+#world.portraitPlay:has(#board:not([hidden])) #modal #dialog .pages{max-height:calc(var(--usable) - 224px)}
+#world.portraitPlay:has(#board:not([hidden])) #dialog .entries{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#world.portraitPlay:has(#board:not([hidden])) #modal #dialog .cards43{grid-template-columns:1fr;max-height:calc(var(--usable) - 134px)}
+#world.portraitPlay:has(#board:not([hidden])) #modal #dialog #album43{max-height:calc(var(--usable) - 124px)}
+#world.portraitPlay:has(#board:not([hidden])) #modal #dialog:has(#album43) h2{font-size:17px;gap:5px;white-space:nowrap}
+#world.portraitPlay:has(#board:not([hidden])) #modal #dialog:has(#album43)>.row{gap:6px}
+#world.portraitPlay:has(#board:not([hidden])) #modal #dialog:has(#album43) .tabs43{gap:5px}
+#world.portraitPlay:has(#board:not([hidden])) #modal #dialog:has(#album43) .tabs43 button{font-size:14px;padding:6px 9px}
+#world.portraitPlay:has(#board:not([hidden])) #modal #dialog:has(.wardrobe43){height:min(810px,calc(var(--usable) - 42px));overflow:hidden}
+#world.portraitPlay:has(#board:not([hidden])) #modal #dialog .wardrobe43{display:flex;flex-direction:column;gap:8px}
+#world.portraitPlay:has(#board:not([hidden])) #dialog .wardrobe43>div:first-child{height:32%;flex-direction:row;container-type:normal}
+#world.portraitPlay:has(#board:not([hidden])) #dialog .wardrobe43 .outfit43{height:100%;width:auto}
+#world.portraitPlay:has(#board:not([hidden])) #dialog .wardrobe43>div:last-child{flex:1}
+#world.portraitPlay:has(#board:not([hidden])) #modal #dialog #album43 .wardrobe43 .tabs43 button{font-size:13px;padding:3px}
+#world.portraitPlay:has(#board:not([hidden])) #modal #dialog .piece43{grid-template:minmax(0,1fr) 21px 41px/1fr;padding:5px 3px;font-size:14px}
+#world.portraitPlay:has(#board:not([hidden])) #modal #dialog .piece43 img{grid-area:1/1}
+#world.portraitPlay:has(#board:not([hidden])) #modal #dialog .pieces43{grid-auto-rows:max(134px,calc(50% - 5px))}
 
 </style>
 
@@ -1286,10 +1372,10 @@ html.fullPortrait #outer{position:absolute;inset:0 auto auto 0;width:100%;height
 <div id="available"><span>可用金币</span><b id="balance">0</b></div>
 </section>
 <div id="drive" aria-label="左右滑动移动"><div id="stick"><i id="thumb"></i></div></div>
-<button class="touch" id="upgradeKey"><span>升级</span></button>
+<button class="touch" id="upgradeKey">升级</button>
 <button class="touch" id="repairKey">维修<small id="bill"></small></button>
 <button class="touch" id="ejectKey">吐出<small id="free"></small></button>
-<button class="touch" id="blendKey">搅打</button>
+<button class="touch" id="blendKey" aria-label="日——！搅打"><span>日——！</span></button>
 </section></div>
 </main></div>
 <div id="parking" hidden><div id="store" class="store">
@@ -2648,7 +2734,7 @@ const goods=[
  ['blade','强化刀片',()=>'解锁'+g.menu.filter(f=>foods[f][1]===g.blade+1).map(f=>foods[f][0]).join('、'),'可打全部食材'],
  ['cooler','强化耐热',()=>'连打 '+g.heatLimit+' → '+(g.heatLimit+1)+' 次','可连打 8 次'],
  ['fan','更好的散热',()=>'冷却 '+g.cooldown+' 秒 → '+(g.cooldown-1)+' 秒','冷却 3 秒'],
- ['motor','强化电机',()=>speeds[g.motor]+' 秒 → '+speeds[g.motor+1]+' 秒','搅打 0.35 秒'],
+ ['motor','强化电机',()=>'原地搅打 '+speeds[g.motor]+' 秒 → '+speeds[g.motor+1]+' 秒','搅打 0.35 秒'],
 ];
 function funds(k){return g.money>=price(g,k)}
 const label=f=>foods[f][1]+'级';
@@ -2884,6 +2970,23 @@ function heatGauge(){
 
 let lastHP='',lastCup='',lastRisk='',lastBlade=0,lastBook='';
 function refreshBook(){const html=bookLabel();if(html!==lastBook){lastBook=html;$('book').innerHTML=html}}
+let displayedBill=-1,displayedPaid=null;
+function paintCosts(){
+ const cost=price(g,'repair'),paid=g.free===0;
+ if(cost!==displayedBill){
+  displayedBill=cost;
+  const bill=$('bill');
+  bill.innerHTML=coin+cost;
+  bill.setAttribute('aria-label',cost+' 金币');
+ }
+ if(paid!==displayedPaid){
+  displayedPaid=paid;
+  const fee=$('free');
+  fee.hidden=!paid;
+  fee.innerHTML=paid?icon.heart+'−1':'';
+  fee.setAttribute('aria-label',paid?'消耗 1 点耐久':'免费');
+ }
+}
 function paint(){
  $('pause').disabled=stage!=='play';
  refreshBook();
@@ -2898,9 +3001,7 @@ function paint(){
  $('hearts').setAttribute('aria-label',$('hearts').title);
  $('hearts').className=g.hp===1?'low':'';
  }
- $('bill').textContent='¥ '+price(g,'repair');
- $('free').textContent=g.free?'免费 ×'+g.free:'−1 耐久';
- $('free').className=g.free?'':'spent';
+ paintCosts();
  const cupKey=g.blade+':'+g.cup.join(',');
  if(lastCup!==cupKey){
  lastCup=cupKey;
@@ -2977,7 +3078,9 @@ function spawn(slot){
  const d={f,x:u,y:0,fall,spin:Math.random()*95-47,el:node('div','food',$('drops'))};
  labelDrop(d);drops.push(d);
 }
+function spinning(){return g.busy>0&&(g.mode==='blend'||g.mode==='fail')}
 function move(dt){
+ if(spinning())return;
  const dx=Number(held.has('ArrowRight')||held.has('KeyD'))-Number(held.has('ArrowLeft')||held.has('KeyA'));
  const speed=dt*1.16;
  if(axis)x+=speed*axis;else if(dx)x+=speed*dx;
@@ -3063,6 +3166,7 @@ function touches(d,y0,oldX){
  return false;
 }
 function step(dt,deferDraw=false){
+ const moveTime=spinning()?Math.max(0,dt-g.busy):dt;
  const old=g.orders.length;
  const wasHot=g.hot>0;
  const {result,expired,finished,unlocked,cooled}=advance(g,dt);
@@ -3080,7 +3184,7 @@ function step(dt,deferDraw=false){
  if(!unlocked&&(old!==g.orders.length||expired.length))paintOrders();
  if(hintUntil&&elapsed(g)>=hintUntil){hintUntil=0;paintWallet()}
  if(toastLeft>0&&(toastLeft-=dt)<=0)$('toast').hidden=true;
- const oldX=x;move(dt);
+ const oldX=x;if(moveTime>0)move(moveTime);
  if(g.nextIce<=elapsed(g)){
    const t=g.nextIce;g.nextIce=iceTime(++g.iceMinute);
 
@@ -3412,7 +3516,7 @@ function start(){
  document.querySelectorAll('.pop,.fly,.lostMood').forEach(e=>e.remove());
  size();paint();
  const first=g.orders[0];
- notify('先接一个'+foods[recipes[first.id][0]][0]+'，'+'点「搅打」'+'交给'+names[first.person]+'。',2.6);
+ notify('先接一个'+foods[recipes[first.id][0]][0]+'，'+'点「日——！」'+'交给'+names[first.person]+'。',2.6);
 }
 function pause(){
  if(dialogMode||stage!=='play')return;
@@ -3896,7 +4000,7 @@ document.addEventListener('touchmove',e=>{
 },{capture:true,passive:false});
 document.addEventListener('touchstart',e=>{if(e.touches.length>1&&e.target.closest?.('#board,#tryZone'))stopGesture(e)},{passive:false});
 // A manual check never navigates away from an active session.
-const releaseLabel='0.8';
+const releaseLabel='0.9';
 const swApi=typeof navigator!=='undefined'&&typeof location!=='undefined'&&location.protocol==='https:'?navigator.serviceWorker:null;
 let updateMode='idle',updateNote='',swJob=null,manualCheck=false,refreshing=false;
 function drawUpdate(){

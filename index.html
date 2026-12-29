@@ -2,12 +2,12 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>日的一声打成糊糊！ · 糊糊小店 0.6</title>
+<title>日的一声打成糊糊！ · 糊糊小店 0.7</title>
 <meta name="theme-color" content="#422c26">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="糊糊小店">
+<meta name="apple-mobile-web-app-title" content="日的一声打成糊糊">
 <link rel="preload" href="home.png" as="image">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -1122,6 +1122,62 @@ html.fullPortrait #outer{position:absolute;inset:0 auto auto 0;width:100%;height
 #dialog .gift43 svg.rewardMark{width:64%;height:64%;margin:auto;display:block}
 .scores .noRank{margin-left:auto;color:#82786e;font-size:13px;font-weight:500}
 #dialog .storageWarning{font-size:12px;color:#a13427;margin:6px 0 0}
+/* Keep the scene and category bar in place. Only the owned items scroll. */
+#modal #dialog:has(.wardrobe43){
+ --ward-height:min(640px,calc(100dvh - 44px));--ward-gap:14px;
+ height:var(--ward-height);max-height:var(--ward-height);overflow:hidden;
+ display:flex;flex-direction:column;padding:18px;
+}
+#world #modal #dialog:has(.wardrobe43){
+ --ward-height:min(620px,calc(var(--wh) - var(--st) - var(--sb) - 22px));
+ --ward-gap:10px;padding:11px 14px 14px;width:min(980px,100%);
+}
+#modal #dialog:has(.wardrobe43)>.row{margin:0 0 var(--ward-gap);gap:9px;flex:none}
+#modal #dialog:has(.wardrobe43) h2{margin:0;flex-wrap:nowrap}
+#modal #dialog #album43:has(.wardrobe43){flex:1;min-height:0;max-height:none;overflow:hidden;display:flex;flex-direction:column}
+#album43 .wardrobe43{flex:1;min-height:0;grid-template-columns:28% minmax(0,1fr);gap:calc(2 * var(--ward-gap))}
+#album43 .wardrobe43>div{display:flex;flex-direction:column;min-height:0;min-width:0;gap:var(--ward-gap)}
+#album43 .wardrobe43>div:first-child{align-items:center;justify-content:center;padding-bottom:6px}
+#album43 .outfit43{height:auto;width:100%;max-width:100%;flex:none;margin:0}
+@supports (width:1cqh){
+ #album43 .wardrobe43>div:first-child{container-type:size}
+ #album43 .outfit43{width:min(100%,calc((100cqh - 46px - var(--ward-gap)) * .8962))}
+}
+#album43 .wardrobe43 button{white-space:nowrap;font-size:16px;min-height:40px;padding:5px 18px}
+#modal #dialog #album43 .wardrobe43 .tabs43{gap:6px;flex:none}
+#modal #dialog #album43 .wardrobe43 .tabs43 button{min-width:0;min-height:38px;padding:4px 0;font-size:16px}
+#modal #dialog #album43 .pieces43{
+ grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:calc((100% - var(--ward-gap)) / 2);
+ flex:1;min-height:0;max-height:none;margin:0;gap:var(--ward-gap);padding:0 4px 0 0;
+ overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;align-content:start
+}
+#album43 .piece43{display:grid;min-height:0;min-width:0;align-items:center;justify-items:center;
+ grid-template:2fr 3fr / 47% minmax(0,1fr);padding:8px 10px 10px;gap:0 6px;font-size:18px;border-radius:15px}
+#album43 .piece43 img{grid-row:1/3;width:100%;height:100%;min-height:0;min-width:0;object-fit:contain}
+#album43 .piece43 strong{white-space:nowrap}
+#album43 .piece43 b{white-space:nowrap;line-height:1.2}
+#album43 .piece43 button{background:#ffde90;min-width:88px}
+#album43 .pieces43:is([data-category=t],[data-category=d]) .piece43{grid-template:minmax(0,1fr) 48px / 1fr 1fr}
+#album43 .pieces43:is([data-category=t],[data-category=d]) img{grid-area:1/1/2/3;width:94%}
+#world #album43 .piece43{font-size:15px;padding:5px 8px 8px}
+#world #album43 .wardrobe43 button{font-size:15px;padding:4px 12px;min-height:37px}
+#world #album43 .pieces43:is([data-category=t],[data-category=d]) .piece43{grid-template-rows:minmax(0,1fr) 44px}
+#world #modal #dialog #album43 .wardrobe43 .tabs43 button{font-size:15px}
+@media(max-width:820px),(max-height:520px){
+ body> #modal #dialog:has(.wardrobe43){--ward-gap:8px;padding:10px}
+ body> #modal #dialog #album43 .piece43{font-size:14px;padding:4px 6px 8px}
+ body> #modal #dialog #album43 .wardrobe43 button{font-size:14px;min-height:34px;padding:4px 10px;min-width:0}
+}
+@media(max-width:630px){
+ body> #modal #dialog #album43 .wardrobe43{grid-template-columns:1fr}
+ body> #modal #dialog #album43 .wardrobe43>div:first-child{height:32%;container-type:normal;flex-direction:row}
+ body> #modal #dialog #album43 .wardrobe43 .outfit43{height:100%;width:auto}
+ body> #modal #dialog #album43 .wardrobe43{display:flex;flex-direction:column}
+ body> #modal #dialog #album43 .wardrobe43>div:last-child{flex:1}
+ body> #modal #dialog #album43 .piece43{grid-template:1fr 22px 40px / 1fr}
+ body> #modal #dialog #album43 .piece43 img{grid-area:1/1}
+}
+
 </style>
 
 </head>
@@ -2333,7 +2389,7 @@ function outfits(){
   const on=k===wear[dressSlot];
   return '<article class="piece43 '+(on?'on':'')+'">'+lookImage(k)+'<strong>'+lookNames[k]+'</strong>'+(on?'<b>✓ 已穿戴</b>':'<button data-wear="'+k+'">穿戴</button>')+'</article>';
  }).join('');
- return '<div class="wardrobe43"><div><div class="outfit43">'+scene+'</div><button data-default="1">恢复默认小店</button></div><div><div class="tabs43">'+tabs+'</div><div class="pieces43">'+cells+'</div></div></div>';
+ return '<div class="wardrobe43"><div><div class="outfit43">'+scene+'</div><button data-default="1">恢复默认小店</button></div><div><div class="tabs43">'+tabs+'</div><div class="pieces43" data-category="'+dressSlot+'" >'+cells+'</div></div></div>';
 }
 function awards(dress=false){
  if(dialogMode&&!['end','awards'].includes(dialogMode))return;
@@ -2354,7 +2410,9 @@ function awards(dress=false){
   const button=e.target.closest('button');if(!button)return;
   const data=button.dataset;
   if(data.claim)return claimAward(+data.claim);
-  if(data.slot&&lookSlots[data.slot])dressSlot=data.slot;
+  const previousList=$('album43').querySelector?.('.pieces43');
+   const scroll=previousList?.scrollTop||0;
+   if(data.slot&&lookSlots[data.slot])dressSlot=data.slot;
   else{
    if(data.default){for(const k in lookSlots)album.wear[k]=k+'0'}
    else if(lookNames[data.wear]&&ownsLook(data.wear))album.wear[data.wear[0]]=data.wear;
@@ -2362,6 +2420,7 @@ function awards(dress=false){
    writeAwards();applyLook();paint();
   }
   $('album43').innerHTML=outfits();
+   if(!data.slot&&scroll)$('album43').querySelector('.pieces43').scrollTop=scroll;
  };
 }
 $('awards').onclick=()=>awards();
@@ -2982,7 +3041,7 @@ function frame(now){
    }
    let n=Math.min(dt,.016,g.busy||1);step(n,true);moved=true;dt-=n;
  }
- if(moved)drawFrame();
+ if(moved){if(g.seconds>=nextTempo)updateTempo();drawFrame()}
  requestAnimationFrame(frame);
 }
 function repair(){
@@ -3137,12 +3196,47 @@ function playClip(k){
  }
  if(k!=='music')p.currentTime=0;
  p.play().catch(err=>{
-  if(err.name==='NotAllowedError'){playbackBlocked=true;audioLabels()}
+  if(err.name==='NotAllowedError'&&k!=='music'){playbackBlocked=true;audioLabels()}
  });
 }
-function resumeMusic(){
- if(stage==='play'&&!dialogMode){playClip('music');fan43()}
+// A single looping player. No timers run while a shift is paused.
+const onFront=()=>stage==='intro'||stage==='home';
+let nextTempo=0;
+function musicRate(){
+ if(onFront())return .9;
+ const t=Math.min(300,Math.max(0,g.seconds));
+ nextTempo=t>=300?Infinity:t+5;
+ return 1+t/1500;
 }
+function updateTempo(){
+ const p=clips.get('music')?.player,rate=musicRate();
+ if(p&&Math.abs(p.playbackRate-rate)>.00001)p.playbackRate=rate;
+}
+function syncMusic(){
+ const p=clips.get('music')?.player;
+ if(!p)return;
+ if(document.hidden||!audioLevel('music')||(!onFront()&&(stage!=='play'||dialogMode))){
+  if(!p.paused)p.pause();
+  return;
+ }
+ if('preservesPitch' in p)p.preservesPitch=true;
+ if('webkitPreservesPitch' in p)p.webkitPreservesPitch=true;
+ updateTempo();
+ if(p.paused)playClip('music');
+}
+function resumeMusic(){
+ syncMusic();
+ if(stage==='play'&&!dialogMode)fan43();
+}
+function retryMusic(){
+ if(clips.get('music')?.player.paused&&(onFront()||stage==='play'&&!dialogMode))syncMusic();
+}
+for(const name of ['pointerdown','touchend','keydown','click'])
+ document.addEventListener(name,retryMusic,{capture:true,passive:true});
+window.addEventListener('focus',retryMusic);
+window.addEventListener('pageshow',retryMusic);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)retryMusic()});
+
 function loadEmbeddedAudio(embeddedAudio){
  if(typeof Audio==='undefined')return;
  for(const k of Object.keys(audioSlots)){
@@ -3170,6 +3264,7 @@ function soundPanel(){
    volume[k]=Number(e.target.value);audioLabels();$('value-'+k).textContent=volume[k]+'%';
    if(fxBus)fxBus.gain.value=audioLevel('fan');
    for(const [id,clip] of clips)clip.player.volume=audioLevel(id);
+   if(k==='music')syncMusic();
    try{localStorage.setItem(levelKey,JSON.stringify(volume))}catch{}
   };
  }
@@ -3187,7 +3282,7 @@ async function prepareAudio(){
   audioState.clear();
   loadEmbeddedAudio(data);
   audioLabels();
-  if(stage==='play'&&!dialogMode)resumeMusic();
+  resumeMusic();
  }catch{
   for(const k of Object.keys(audioSlots))audioState.set(k,'缺失');
   audioLabels();
@@ -3200,7 +3295,7 @@ prepareAudio();
 function release(){freePad();held.clear();target=null;dragId=null;gesture=null}
 function show(name,title,html,close=false){
  if(dialogMode==='book')stopViewing();
- release();quiet();dialogMode=name;
+ release();if(!onFront())quiet();dialogMode=name;
 
  document.querySelector('main').inert=true;dialog.innerHTML='<div class="row"><h2 id="modalTitle">'+title+'</h2>'+(close?'<button class="close" id="close" aria-label="关闭">×</button>':'')+'</div>'+html;
  $('modal').hidden=false;dialog.scrollTop=0;
@@ -3228,7 +3323,7 @@ function start(){
  settled=JSON.parse(JSON.stringify({save,album}));
  save.next=save.next.filter(f=>!g.menu.includes(f));
  refillAt=.2;stage='play';resyncClocks=true;earned=[];drops=[];x=.5;toastLeft=0;roundRank=0;
- if(clips.has('music'))clips.get('music').player.currentTime=0;
+
  resumeMusic();
  $('toast').hidden=true;$('drops').replaceChildren();$('liquid').innerHTML='';$('ready').hidden=true;
  document.querySelectorAll('.pop,.fly,.lostMood').forEach(e=>e.remove());
@@ -3647,7 +3742,7 @@ function settingsHTML(){
  '<div class="sample"><b>左侧滑动试手感</b><img id="tester" alt="试操作破壁机" draggable="false" src="'+looks[album.wear.m]+'"></div></div>'
 }
 function returnHome(){
- hide(false);quiet();release();stage='home';roundRank=0;
+ hide(false);quiet();release();stage='home';roundRank=0;resumeMusic();
  $('board').hidden=true;$('front').hidden=false;
  refreshBook();awardButton();
  document.querySelectorAll('.pop,.fly,.lostMood').forEach(e=>e.remove());
@@ -3684,7 +3779,7 @@ document.addEventListener('touchmove',e=>{
 },{capture:true,passive:false});
 document.addEventListener('touchstart',e=>{if(e.touches.length>1&&e.target.closest?.('#board,#tryZone'))stopGesture(e)},{passive:false});
 // A manual check never navigates away from an active session.
-const releaseLabel='0.6';
+const releaseLabel='0.7';
 const swApi=typeof navigator!=='undefined'&&typeof location!=='undefined'&&location.protocol==='https:'?navigator.serviceWorker:null;
 let updateMode='idle',updateNote='',swJob=null,manualCheck=false,refreshing=false;
 function drawUpdate(){

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>日的一声打成糊糊！ · 糊糊小店 0.12</title>
+<title>日的一声打成糊糊！ · 糊糊小店 0.13</title>
 <meta name="theme-color" content="#422c26">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3360,7 +3360,7 @@ function frame(now){
  }
  if(moved){
    if(diag)diag.rec.phase(1);
-   if(g.seconds>=nextTempo)updateTempo();
+   
    if(diag)diag.rec.phase(2);
    drawFrame();
    if(diag)diag.rec.phase(3);
@@ -3530,33 +3530,71 @@ function playClip(k){
   if(err.name==='NotAllowedError'&&k!=='music'){playbackBlocked=true;audioLabels()}
  });
 }
-// A single looping player. No timers run while a shift is paused.
+// One native-rate performance. The menu loops the first strain. A new
+// shift simply lets it carry on. No seeks or speed writes at Start.
 const onFront=()=>stage==='intro'||stage==='home';
-let nextTempo=0;
-function musicRate(){
- if(onFront())return .9;
- if(diag&&!diag.dynamic()){nextTempo=Infinity;return 1}
- const t=Math.min(360,Math.max(0,g.seconds));
- nextTempo=t>=360?Infinity:t+5;
- return 1+t/1800;
+const scoreTimes={"intro": 28.462436, "fast": 360, "loop": 432.37187, "length": 532.37187};
+const musicDiagnostics=()=>diag;
+function musicNote(text){
+ const d=musicDiagnostics();
+ if(d)d.mark('配乐 '+text);
 }
-function updateTempo(){
- const p=clips.get('music')?.player,rate=musicRate();
- if(p&&Math.abs(p.playbackRate-rate)>.00001){
-  if(diag)diag.rec.rate(p,rate);
-  else p.playbackRate=rate;
- }
+function seekMusic(clip,at,why){
+ const p=clip.player;
+ if(!Number.isFinite(at)||Math.abs(p.currentTime-at)<.01)return;
+ try{
+  const before=p.currentTime;
+  p.currentTime=at;
+  musicNote(why+' '+before.toFixed(2)+'→'+at.toFixed(2)+'s');
+ }catch(err){musicNote('定位失败 '+err.name)}
+}
+function musicSource(clip){
+ const p=clip.player,d=musicDiagnostics();
+ const arranged=!(clip.failed||d&&!d.dynamic());
+ if(clip.arranged===arranged)return;
+ clip.arranged=arranged;
+ p.loop=!arranged;
+ p.src=arranged?clip.score:clip.fixed;
+ musicNote(arranged?'预制渐快 · 播放器 1×':clip.failed?'原速回退 · 1×':'固定原速 · 1×');
+}
+function rewindMusic(reason){
+ const c=clips.get('music');
+ if(c?.arranged)seekMusic(c,0,reason);
+}
+function prepareMusic(clip,base){
+ const p=clip.player;
+ clip.fixed=base;clip.score='./piano-13.mp3';
+ clip.arranged=null;clip.failed=false;
+ const originalError=p.onerror;
+ p.onerror=()=>{
+  if(clip.arranged&&clip.score!==clip.fixed){
+   clip.failed=true;
+   musicNote('音频异常 渐快曲载入失败 '+(p.error?.code||'-'));
+   musicSource(clip);
+   syncMusic();
+  }else originalError();
+ };
+ p.addEventListener?.('timeupdate',()=>{
+  if(!clip.arranged||p.paused||p.seeking||document.hidden)return;
+  // Rewind only in the rest. The full-speed reprise is already in the file.
+  if(onFront()&&p.currentTime>=scoreTimes.intro-.27)seekMusic(clip,0,'首页循环');
+  else if(stage==='play'&&p.currentTime>=scoreTimes.length-.26)seekMusic(clip,scoreTimes.loop,'快速循环');
+ });
+ p.addEventListener?.('ended',()=>{
+  if(!clip.arranged||!p.ended)return;
+  seekMusic(clip,onFront()?0:scoreTimes.loop,'曲末循环');
+  syncMusic();
+ });
+ musicSource(clip);
 }
 function syncMusic(){
- const p=clips.get('music')?.player;
+ const clip=clips.get('music'),p=clip?.player;
  if(!p)return;
  if(document.hidden||!audioLevel('music')||(!onFront()&&(stage!=='play'||dialogMode))){
   if(!p.paused)p.pause();
   return;
  }
- if('preservesPitch' in p)p.preservesPitch=true;
- if('webkitPreservesPitch' in p)p.webkitPreservesPitch=true;
- updateTempo();
+ if(clip.arranged&&onFront()&&p.currentTime>=scoreTimes.intro)seekMusic(clip,0,'首页复位');
  if(p.paused)playClip('music');
 }
 function resumeMusic(){
@@ -3583,7 +3621,7 @@ function loadEmbeddedAudio(embeddedAudio){
   clips.set(k,clip);
   if(k!=='music')decodeEffect(clip);
   if(diag)diag.player(k,player);player.onerror=()=>{audioFault('媒体错误 '+k,player.error);clips.delete(k);audioState.set(k,'缺失');audioLabels()};
-  player.src=embeddedAudio[k];
+  if(k==='music')prepareMusic(clip,embeddedAudio[k]);else player.src=embeddedAudio[k];
  }
 }
 function soundPanel(){
@@ -3701,7 +3739,7 @@ function makeRecorder(audio,info,dynamic){
  function cost(name,from){note(name+' '+fmt(tick()-from,2)+'ms')}
  function start(t,n){
   if(checkpoint)previousFile=checkpoint;
-  checkpoint='';empty();live=true;origin=t;round=n;date=new Date().toISOString();mode=dynamic()?'动态 1.00→1.20':'固定 1.00';
+  checkpoint='';empty();live=true;origin=t;round=n;date=new Date().toISOString();mode=dynamic()?'动态 1.00→1.20（预渲染，播放器 1×）':'固定 1.00';
   platform.length=0;platform.push(...startup);startup.length=0;
   note('本局开始，音乐 '+mode+'，音量 '+volume.music+'/'+volume.effects+'，'+(portraitMode?'竖屏':'横屏')+'，灵敏度 '+sensitivity+'，皮肤 '+Object.values(album.wear).join('/'));
   note('从开始按钮到场景初始化 '+fmt(tick()-t,2)+'ms');
@@ -3772,17 +3810,6 @@ function makeRecorder(audio,info,dynamic){
   note('移动提交 '+r.v+' 处理后'+fmt(elapsed)+'ms 事件起'+fmt(r.wait===null?null:elapsed+r.wait)+'ms'+(r.locked?' 含锁定':''),'',!r.locked&&elapsed>=50);
   submitted=r;
  }
- function rate(p,value){
-  const t=tick(),old=p.playbackRate;
-  if(clock)clock.expected+=Math.max(0,t-clock.at)*clock.rate/1000;
-  try{p.playbackRate=value}
-  catch(err){note('变速写入失败 '+err.name,'',true);throw err}
-  const dt=tick()-t;
-  if(clock){clock.at=t;clock.rate=p.playbackRate}
-  const running=stage==='play'&&!dialogMode;
-  if(running){count('写入音乐速度',dt);sampleUntil=t+1150}
-  note('速度 '+fmt(old,5)+'→'+fmt(p.playbackRate,5)+' 写入'+fmt(dt,3)+'ms 音乐@'+fmt(p.currentTime,3)+'s'+(p.paused?' 暂停':''),running&&old>=1?'音乐变速':'',false,t);
- }
  function volumeChange(){note('调整音量 '+volume.music+'/'+volume.effects)}
  function media(p,name){
   const alert=['waiting','stalled','error'].includes(name);
@@ -3791,6 +3818,7 @@ function makeRecorder(audio,info,dynamic){
  }
  function sample(t){
   const p=clips.get('music')?.player,a=fxContext;
+  if(p?.seeking){clock=null;return}
   if(clock&&t-clock.t<240)return;
   const pos=p?.currentTime,fx=a?.currentTime;
   let dm=null,df=null,loop=false;
@@ -3990,7 +4018,7 @@ function makeRecorder(audio,info,dynamic){
   const main=prior?previousFile:file(summary);
   return [(main||'尚无本局记录'),...(prior?[]:['【主页与正式号】',...startup,...faults]),saveFailed?'会话存储空间不足，请在离开前导出。':'','【完整日志结束】'].join('\n');
  }
- return {start,prepared,endRound,pause,resetLog,event,note,begin,end,phase,ticket,layout,spawn,effect,path,input,position,rate,media,observe,flag,cost,volume:volumeChange,save,report,
+ return {start,prepared,endRound,pause,resetLog,event,note,begin,end,phase,ticket,layout,spawn,effect,path,input,position,media,observe,flag,cost,volume:volumeChange,save,report,
    hasPrevious:()=>!!previousFile,hasFile:()=>!!(round||checkpoint),hasCurrent:()=>!!round};
 }
 
@@ -4004,6 +4032,8 @@ function makeTrace(){
   if(typeof value==='boolean'){
    ramp=value;try{gameStore.setItem(tempoKey,ramp?'on':'off')}catch{}
    rec.note('音乐动态加速 '+(ramp?'开':'关'));
+   const clip=clips.get('music');
+   if(clip?.score&&onFront()){musicSource(clip);syncMusic()}
   }
   const b=$('musicRamp');b.setAttribute('aria-checked',String(ramp));
   b.textContent='音乐动态加速 '+(ramp?'开':'关');
@@ -4020,7 +4050,7 @@ function makeTrace(){
   const p=clips.get('music')?.player;
   let decoded=0;
   for(const clip of clips.values())if(clip.buffer)decoded++;
-  const music=p?(p.paused?'暂停':'播放')+'@'+seconds(p.currentTime)+'s ×'+seconds(p.playbackRate)+' ready='+p.readyState+(p.muted?' 静音':''):'无播放器';
+  const music=p?(clips.get('music')?.arranged?'渐快版 ':'原速版 ')+(p.paused?'暂停':'播放')+'@'+seconds(p.currentTime)+'s ×'+seconds(p.playbackRate)+' ready='+p.readyState+(p.muted?' 静音':''):'无播放器';
   return '音乐 '+music+' 音效 '+(fxContext?.state||'未创建')+'@'+seconds(fxContext?.currentTime)+'s'+(fxReopen?' 待重建':'')+' 解码'+decoded+'/10 音量'+volume.music+'/'+volume.effects;
  }
  function mark(text){
@@ -4248,6 +4278,7 @@ function hide(resume=true){
 }
 
 function start(){
+ if(!onFront())rewindMusic('重新开始');
  const started=diag?performance.now():0;
  unlockEffects();
  requestPlayOrientation();$('board').hidden=false;$('front').hidden=true;
@@ -4708,7 +4739,7 @@ function settingsHTML(){
  '<div class="sample"><b>左侧滑动试手感</b><img id="tester" alt="试操作破壁机" draggable="false" src="'+looks[album.wear.m]+'"></div></div>'
 }
 function returnHome(){
- hide(false);quiet();release();stage='home';roundRank=0;resumeMusic();
+ hide(false);quiet();release();stage='home';roundRank=0;rewindMusic('回到首页');resumeMusic();
  $('board').hidden=true;$('front').hidden=false;
  refreshBook();awardButton();
  document.querySelectorAll('.pop,.fly,.lostMood').forEach(e=>e.remove());
@@ -4745,7 +4776,7 @@ document.addEventListener('touchmove',e=>{
 },{capture:true,passive:false});
 document.addEventListener('touchstart',e=>{if(e.touches.length>1&&e.target.closest?.('#board,#tryZone'))stopGesture(e)},{passive:false});
 // A manual check never navigates away from an active session.
-const releaseLabel='0.12';
+const releaseLabel='0.13';
 const swApi=typeof navigator!=='undefined'&&typeof location!=='undefined'&&location.protocol==='https:'?navigator.serviceWorker:null;
 let updateMode='idle',updateNote='',swJob=null,manualCheck=false,refreshing=false;
 function drawUpdate(){

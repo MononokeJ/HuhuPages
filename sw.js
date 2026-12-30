@@ -1,5 +1,5 @@
 const prefix='huhu-mobile-'+new URL(self.registration.scope).pathname+'-';
-const current=prefix+'65b940916c22';
+const current=prefix+'22a5bf8ef9a1';
 const files=["audio.json", "base.png", "home-tall.webp", "home.png", "icon-180.png", "icon-192.png", "icon-512.png", "index.html", "knob.png", "manifest.webmanifest", "maskable.png", "piano.m4a"];
 const root=new URL(self.registration.scope);
 const allowed=new Set(files.map(file=>new URL(file,root).href));
